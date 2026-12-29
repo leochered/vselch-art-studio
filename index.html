@@ -7,28 +7,23 @@
   <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
   <style>
     :root {
-      --bg: #faf8f5;
+      --bg: #f6f3ee;
       --card: #ffffff;
-      --text: #22201e;
-      --muted: #6e6a65;
-      --accent: #7a5c45;
-      --accent-hover: #5e4532;
-      --border: #e6e0d8;
+      --text: #1f1d1b;
+      --muted: #68625b;
+      --accent: #6d4c3d;
+      --accent-hover: #53382c;
+      --border: #e3dcd2;
       --danger: #b42318;
-      --radius: 14px;
-      --shadow: 0 8px 24px rgba(0,0,0,0.06);
+      --radius: 16px;
+      --shadow: 0 10px 30px rgba(31,29,27,0.07);
       --font: system-ui, -apple-system, 'Segoe UI', Roboto, sans-serif;
     }
     * { box-sizing: border-box; margin: 0; padding: 0; }
-    body {
-      font-family: var(--font);
-      background: var(--bg);
-      color: var(--text);
-      line-height: 1.5;
-      min-height: 100vh;
-    }
+    body { font-family: var(--font); background: var(--bg); color: var(--text); line-height: 1.5; min-height: 100vh; }
     header {
-      background: var(--card);
+      background: rgba(255,255,255,0.94);
+      backdrop-filter: blur(8px);
       border-bottom: 1px solid var(--border);
       padding: 14px 24px;
       display: flex;
@@ -37,108 +32,49 @@
       position: sticky;
       top: 0;
       z-index: 10;
+      gap: 12px;
+      flex-wrap: wrap;
     }
     .brand { font-weight: 700; font-size: 1.15rem; color: var(--accent); text-decoration: none; }
-    nav { display: flex; gap: 10px; flex-wrap: wrap; align-items: center; }
-    button, .btn {
-      background: var(--accent);
-      color: #fff;
-      border: none;
-      padding: 9px 15px;
-      border-radius: 10px;
-      cursor: pointer;
-      font-size: 0.92rem;
-      font-weight: 500;
-      transition: background 0.2s, transform 0.1s;
+    nav { display: flex; gap: 8px; flex-wrap: wrap; align-items: center; }
+    button {
+      background: var(--accent); color: #fff; border: none; padding: 9px 15px;
+      border-radius: 10px; cursor: pointer; font-size: 0.92rem; font-weight: 500;
     }
-    button:hover, .btn:hover { background: var(--accent-hover); }
-    button.secondary { background: transparent; color: var(--text); border: 1px solid var(--border); }
-    button.secondary:hover { background: #f0ece6; }
+    button:hover { background: var(--accent-hover); }
+    button.secondary { background: #fff; color: var(--text); border: 1px solid var(--border); }
+    button.secondary:hover { background: #f2ede6; }
     button.danger { background: var(--danger); }
-    main { max-width: 1100px; margin: 28px auto; padding: 0 18px 60px; }
-    h1, h2, h3 { margin-bottom: 12px; }
-    .subtitle { color: var(--muted); margin-bottom: 22px; }
-    .grid {
-      display: grid;
-      grid-template-columns: repeat(auto-fill, minmax(260px, 1fr));
-      gap: 18px;
-      margin-bottom: 28px;
-    }
+    main { max-width: 1120px; margin: 28px auto; padding: 0 18px 60px; }
+    .grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(265px, 1fr)); gap: 18px; margin-bottom: 28px; }
     .card {
-      background: var(--card);
-      border: 1px solid var(--border);
-      border-radius: var(--radius);
-      padding: 18px;
-      box-shadow: var(--shadow);
-      display: flex;
-      flex-direction: column;
-      justify-content: space-between;
-      gap: 10px;
+      background: var(--card); border: 1px solid var(--border); border-radius: var(--radius);
+      padding: 18px; box-shadow: var(--shadow); display: flex; flex-direction: column; justify-content: space-between; gap: 12px;
     }
-    .price { font-weight: 700; color: var(--accent); font-size: 1.1rem; }
-    .badge {
-      display: inline-block;
-      padding: 3px 9px;
-      border-radius: 999px;
-      font-size: 0.78rem;
-      background: #f0ece6;
-      color: var(--accent);
-      font-weight: 600;
-    }
-    .tabs { display: flex; gap: 8px; margin-bottom: 18px; flex-wrap: wrap; }
-    .tab { background: #efe9e0; color: var(--text); }
+    .price { font-weight: 700; color: var(--accent); font-size: 1.12rem; }
+    .badge { display: inline-block; padding: 3px 10px; border-radius: 999px; font-size: 0.78rem; background: #f2ebe3; color: var(--accent); font-weight: 600; }
+    .tabs { display: flex; gap: 8px; margin: 16px 0 20px; flex-wrap: wrap; }
+    .tab { background: #ebe4da; color: var(--text); }
     .tab.active { background: var(--accent); color: #fff; }
     .hidden { display: none !important; }
     .modal-backdrop {
-      position: fixed;
-      inset: 0;
-      background: rgba(0,0,0,0.45);
-      display: flex;
-      align-items: center;
-      justify-content: center;
-      z-index: 50;
-      padding: 16px;
+      position: fixed; inset: 0; background: rgba(20,18,16,0.52);
+      display: flex; align-items: center; justify-content: center; z-index: 50; padding: 16px;
     }
     .modal {
-      background: var(--card);
-      border-radius: var(--radius);
-      padding: 24px;
-      width: 100%;
-      max-width: 460px;
-      max-height: 90vh;
-      overflow-y: auto;
-      box-shadow: 0 20px 50px rgba(0,0,0,0.2);
+      background: var(--card); border-radius: var(--radius); padding: 24px;
+      width: 100%; max-width: 460px; max-height: 90vh; overflow-y: auto; box-shadow: 0 24px 60px rgba(0,0,0,0.22);
     }
     label { display: block; font-size: 0.88rem; margin: 10px 0 4px; color: var(--muted); }
     input, select, textarea {
-      width: 100%;
-      padding: 9px 11px;
-      border: 1px solid var(--border);
-      border-radius: 9px;
-      font-family: inherit;
-      font-size: 0.95rem;
-      background: #fff;
+      width: 100%; padding: 9px 12px; border: 1px solid var(--border);
+      border-radius: 10px; font-family: inherit; font-size: 0.95rem; background: #fff;
     }
     .row { display: flex; gap: 8px; align-items: center; flex-wrap: wrap; margin-top: 12px; }
-    .chat-box {
-      border: 1px solid var(--border);
-      border-radius: 10px;
-      padding: 10px;
-      max-height: 220px;
-      overflow-y: auto;
-      background: #faf9f7;
-      margin: 10px 0;
-    }
+    .chat-box { border: 1px solid var(--border); border-radius: 10px; padding: 10px; max-height: 220px; overflow-y: auto; background: #faf8f5; margin: 10px 0; }
     .msg { margin-bottom: 8px; padding: 7px 10px; background: #fff; border-radius: 8px; border: 1px solid var(--border); }
     .msg small { color: var(--muted); display: block; font-size: 0.75rem; }
-    .notice {
-      padding: 12px 14px;
-      border-radius: 10px;
-      background: #fef3f2;
-      color: var(--danger);
-      border: 1px solid #fecdca;
-      margin-bottom: 16px;
-    }
+    .notice { padding: 12px 14px; border-radius: 10px; background: #fef3f2; color: var(--danger); border: 1px solid #fecdca; margin-bottom: 16px; }
     footer { text-align: center; padding: 24px; color: var(--muted); font-size: 0.9rem; }
     footer a { color: var(--accent); }
   </style>
@@ -160,7 +96,7 @@
 
     <section id="catalogSection">
       <h1>Мастер-классы и изделия</h1>
-      <p class="subtitle">Творческая студия для взрослых и детей. Выбирайте занятие, материал и удобную дату.</p>
+      <p style="color:var(--muted);">Творческая студия для взрослых и детей. Выбирайте занятие, материал и удобную дату.</p>
       <div class="tabs">
         <button class="tab active" onclick="filterCatalog('all', this)">Все</button>
         <button class="tab" onclick="filterCatalog('adult', this)">Взрослые</button>
@@ -176,7 +112,7 @@
 
     <section id="adminSection" class="hidden">
       <h2>Панель управления</h2>
-      <div class="card" style="margin-bottom: 20px;">
+      <div class="card" style="margin-bottom:20px;">
         <h3>Добавить карточку в каталог</h3>
         <label>Название</label>
         <input id="svcTitle" placeholder="Например: Роспись шоппера" />
@@ -188,12 +124,9 @@
         <label>Цена (₽)</label>
         <input id="svcPrice" type="number" value="1500" />
         <label>Описание</label>
-        <textarea id="svcDesc" rows="2" placeholder="Краткое описание мастер-класса"></textarea>
-        <div class="row">
-          <button onclick="addService()">Сохранить в базу</button>
-        </div>
+        <textarea id="svcDesc" rows="2"></textarea>
+        <div class="row"><button onclick="addService()">Сохранить в базу</button></div>
       </div>
-
       <h3>Пользователи</h3>
       <div id="usersList" class="grid"></div>
     </section>
@@ -203,14 +136,13 @@
     Арт студия «Вселенская чудь» · <a href="https://vk.ru/vselch" target="_blank" rel="noopener">ВКонтакте</a>
   </footer>
 
-  <!-- Auth Modal -->
   <div id="authModal" class="modal-backdrop hidden">
     <div class="modal">
       <h3 id="authTitle">Вход</h3>
       <label>Email</label>
       <input id="authEmail" type="email" placeholder="you@example.com" />
       <label>Пароль</label>
-      <input id="authPass" type="password" placeholder="Минимум 6 символов" />
+      <input id="authPass" type="password" placeholder="Введите пароль" />
       <div id="nameWrap" class="hidden">
         <label>Имя</label>
         <input id="authName" placeholder="Ваше имя" />
@@ -219,12 +151,12 @@
       <div class="row">
         <button id="authSubmitBtn" onclick="submitAuth()">Войти</button>
         <button class="secondary" onclick="toggleAuthMode()" id="authSwitchBtn">Создать аккаунт</button>
+        <button class="secondary" type="button" onclick="fillDevEmail()">Подставить e-mail разработчика</button>
         <button class="secondary" onclick="closeModal('authModal')">Закрыть</button>
       </div>
     </div>
   </div>
 
-  <!-- Order Modal -->
   <div id="orderModal" class="modal-backdrop hidden">
     <div class="modal">
       <h3 id="orderModalTitle">Оформление заказа</h3>
@@ -249,27 +181,24 @@
   <script>
     const SUPABASE_URL = 'https://epbjgibhznqulqpoitjo.supabase.co';
     const SUPABASE_KEY = 'sb_publishable_zLPBQvSanKzQB_hiOBlPgA_Ulb4zKHx';
+    const DEV_EMAIL = 'leochered141@gmail.com';
     const sb = window.supabase.createClient(SUPABASE_URL, SUPABASE_KEY);
 
-    let currentUser = null;
-    let currentProfile = null;
-    let services = [];
-    let currentFilter = 'all';
-    let authMode = 'login';
-    let selectedService = null;
-
+    let currentUser = null, currentProfile = null, services = [], currentFilter = 'all', authMode = 'login', selectedService = null;
     const DEFAULT_SERVICES = [
-      { id: 's1', title: 'Живопись акрилом на холсте', category: 'adult', material_type: 'canvas', price: 2200, description: 'Уютный мастер-класс для любого уровня подготовки.' },
-      { id: 's2', title: 'Акварельные истории для детей', category: 'kids', material_type: 'paper', price: 1200, description: 'Творческое занятие с мягким сопровождением.' },
-      { id: 's3', title: 'Роспись керамики и гипса', category: 'adult', material_type: 'ceramic', price: 1800, description: 'Создайте авторское изделие своими руками.' }
+      { id: 's1', title: 'Живопись акрилом на холсте', category: 'adult', price: 2200, description: 'Уютный мастер-класс для любого уровня подготовки.' },
+      { id: 's2', title: 'Акварельные истории для детей', category: 'kids', price: 1200, description: 'Творческое занятие с мягким сопровождением.' },
+      { id: 's3', title: 'Роспись керамики и гипса', category: 'adult', price: 1800, description: 'Создайте авторское изделие своими руками.' }
     ];
+
+    function fillDevEmail() {
+      document.getElementById('authEmail').value = DEV_EMAIL;
+      document.getElementById('authPass').focus();
+    }
 
     async function init() {
       const { data: { session } } = await sb.auth.getSession();
-      if (session) {
-        currentUser = session.user;
-        await loadProfile();
-      }
+      if (session) { currentUser = session.user; await loadProfile(); }
       await loadServices();
       updateUI();
     }
@@ -298,9 +227,7 @@
           </div>
           <div>
             <div class="price">${s.price} ₽</div>
-            <div class="row">
-              <button onclick="openOrderModal('${s.id}')">Записаться / Заказать</button>
-            </div>
+            <div class="row"><button onclick="openOrderModal('${s.id}')">Записаться / Заказать</button></div>
           </div>
         </div>
       `).join('');
@@ -318,19 +245,15 @@
       const logoutBtn = document.getElementById('logoutBtn');
       const adminBtn = document.getElementById('adminBtn');
       const banBanner = document.getElementById('banBanner');
-
       if (currentUser && currentProfile) {
         authBtn.textContent = `${currentProfile.name} (${currentProfile.role})`;
         authBtn.onclick = null;
         logoutBtn.classList.remove('hidden');
-        const isStaff = ['Разработчик', 'Владелец', 'Администратор'].includes(currentProfile.role);
-        adminBtn.classList.toggle('hidden', !isStaff);
+        adminBtn.classList.toggle('hidden', !['Разработчик', 'Владелец', 'Администратор'].includes(currentProfile.role));
         if (currentProfile.ban) {
           banBanner.textContent = `Аккаунт заблокирован. Причина: ${currentProfile.ban.reason || 'не указана'}.`;
           banBanner.classList.remove('hidden');
-        } else {
-          banBanner.classList.add('hidden');
-        }
+        } else { banBanner.classList.add('hidden'); }
       } else {
         authBtn.textContent = 'Войти';
         authBtn.onclick = openAuthModal;
@@ -348,12 +271,8 @@
       if (name === 'admin') loadUsers();
     }
 
-    function openAuthModal() {
-      document.getElementById('authError').textContent = '';
-      document.getElementById('authModal').classList.remove('hidden');
-    }
+    function openAuthModal() { document.getElementById('authError').textContent = ''; document.getElementById('authModal').classList.remove('hidden'); }
     function closeModal(id) { document.getElementById(id).classList.add('hidden'); }
-
     function toggleAuthMode() {
       authMode = authMode === 'login' ? 'register' : 'login';
       document.getElementById('authTitle').textContent = authMode === 'login' ? 'Вход' : 'Регистрация';
@@ -368,39 +287,26 @@
       const name = document.getElementById('authName').value.trim();
       const errEl = document.getElementById('authError');
       errEl.textContent = '';
-
       if (authMode === 'register') {
-        const { data, error } = await sb.auth.signUp({
-          email,
-          password,
-          options: { data: { name: name || email.split('@')[0] } }
-        });
+        const { data, error } = await sb.auth.signUp({ email, password, options: { data: { name: name || email.split('@')[0] } } });
         if (error) { errEl.textContent = error.message; return; }
         currentUser = data.user;
       } else {
         const { data, error } = await sb.auth.signInWithPassword({ email, password });
-        if (error) { errEl.textContent = error.message; return; }
+        if (error) {
+          errEl.textContent = `${error.message}. Если аккаунт ещё не создан в Supabase — нажми «Создать аккаунт».`;
+          return;
+        }
         currentUser = data.user;
       }
-      await loadProfile();
-      updateUI();
-      closeModal('authModal');
+      await loadProfile(); updateUI(); closeModal('authModal');
     }
 
-    async function logout() {
-      await sb.auth.signOut();
-      currentUser = null;
-      currentProfile = null;
-      updateUI();
-      showSection('catalog');
-    }
+    async function logout() { await sb.auth.signOut(); currentUser = null; currentProfile = null; updateUI(); showSection('catalog'); }
 
     function openOrderModal(serviceId) {
       if (!currentUser) { openAuthModal(); return; }
-      if (currentProfile && currentProfile.ban) {
-        alert('Ваш аккаунт заблокирован — оформление заказов недоступно.');
-        return;
-      }
+      if (currentProfile && currentProfile.ban) { alert('Ваш аккаунт заблокирован — оформление заказов недоступно.'); return; }
       selectedService = services.find(s => s.id === serviceId);
       if (!selectedService) return;
       document.getElementById('orderModalTitle').textContent = selectedService.title;
@@ -413,40 +319,25 @@
       const event_date = document.getElementById('orderDate').value;
       const qty = parseInt(document.getElementById('orderQty').value, 10) || 1;
       const { error } = await sb.from('orders').insert({
-        user_id: currentUser.id,
-        kind: selectedService.category,
-        item_id: selectedService.id,
-        title: selectedService.title,
-        price: selectedService.price * qty,
-        qty,
-        event_date,
-        material
+        user_id: currentUser.id, kind: selectedService.category, item_id: selectedService.id,
+        title: selectedService.title, price: selectedService.price * qty, qty, event_date, material
       });
       if (error) { alert(error.message); return; }
-      closeModal('orderModal');
-      showSection('orders');
+      closeModal('orderModal'); showSection('orders');
     }
 
     async function loadOrders() {
       const container = document.getElementById('ordersList');
-      if (!currentUser) {
-        container.innerHTML = '<p class="subtitle">Войдите, чтобы увидеть заказы и чат.</p>';
-        return;
-      }
+      if (!currentUser) { container.innerHTML = '<p style="color:var(--muted);">Войдите, чтобы увидеть заказы и чат.</p>'; return; }
       const { data: orders, error } = await sb.from('orders').select('*').order('created_at', { ascending: false });
       if (error) { container.innerHTML = `<p>${error.message}</p>`; return; }
-      if (!orders.length) {
-        container.innerHTML = '<p class="subtitle">Заказов пока нет.</p>';
-        return;
-      }
+      if (!orders.length) { container.innerHTML = '<p style="color:var(--muted);">Заказов пока нет.</p>'; return; }
       container.innerHTML = orders.map(o => `
         <div class="card">
           <div>
             <span class="badge">${escapeHtml(o.status)}</span>
             <h3 style="margin-top:8px;">${escapeHtml(o.title)}</h3>
-            <p style="font-size:0.9rem;color:var(--muted);">
-              Материал: ${escapeHtml(o.material)} · Кол-во: ${o.qty} · Дата: ${escapeHtml(o.event_date || 'не указана')}
-            </p>
+            <p style="font-size:0.9rem;color:var(--muted);">Материал: ${escapeHtml(o.material)} · Кол-во: ${o.qty} · Дата: ${escapeHtml(o.event_date || 'не указана')}</p>
             <div class="price" style="margin-top:6px;">${o.price} ₽</div>
           </div>
           <div>
@@ -466,12 +357,7 @@
       if (!box) return;
       const { data } = await sb.from('order_messages').select('*').eq('order_id', orderId).order('created_at', { ascending: true });
       if (!data || !data.length) { box.innerHTML = '<small style="color:var(--muted);">Сообщений пока нет</small>'; return; }
-      box.innerHTML = data.map(m => `
-        <div class="msg">
-          <small>${new Date(m.created_at).toLocaleString('ru-RU')}</small>
-          ${escapeHtml(m.text)}
-        </div>
-      `).join('');
+      box.innerHTML = data.map(m => `<div class="msg"><small>${new Date(m.created_at).toLocaleString('ru-RU')}</small>${escapeHtml(m.text)}</div>`).join('');
     }
 
     async function sendMessage(orderId) {
@@ -479,14 +365,9 @@
       const input = document.getElementById(`msgInput-${orderId}`);
       const text = input.value.trim();
       if (!text) return;
-      const { error } = await sb.from('order_messages').insert({
-        order_id: orderId,
-        author_id: currentUser.id,
-        text
-      });
+      const { error } = await sb.from('order_messages').insert({ order_id: orderId, author_id: currentUser.id, text });
       if (error) { alert(error.message); return; }
-      input.value = '';
-      loadMessages(orderId);
+      input.value = ''; loadMessages(orderId);
     }
 
     async function addService() {
@@ -495,18 +376,10 @@
       const price = parseInt(document.getElementById('svcPrice').value, 10) || 0;
       const description = document.getElementById('svcDesc').value.trim();
       if (!title) return;
-      const { error } = await sb.from('services').insert({
-        id: 'svc_' + Date.now(),
-        title,
-        category,
-        price,
-        description
-      });
+      const { error } = await sb.from('services').insert({ id: 'svc_' + Date.now(), title, category, price, description });
       if (error) { alert(error.message); return; }
-      document.getElementById('svcTitle').value = '';
-      document.getElementById('svcDesc').value = '';
-      await loadServices();
-      alert('Карточка добавлена');
+      document.getElementById('svcTitle').value = ''; document.getElementById('svcDesc').value = '';
+      await loadServices(); alert('Карточка добавлена');
     }
 
     async function loadUsers() {
@@ -521,11 +394,7 @@
             <p style="font-size:0.88rem;color:var(--muted);">${escapeHtml(u.email)}</p>
             ${u.ban ? `<p style="color:var(--danger);font-size:0.85rem;margin-top:6px;">Заблокирован: ${escapeHtml(u.ban.reason || '')}</p>` : ''}
           </div>
-          ${currentProfile.role === 'Разработчик' && u.email !== 'leochered141@gmail.com' ? `
-            <div class="row">
-              <button class="danger" onclick="toggleBan('${u.id}', ${!!u.ban})">${u.ban ? 'Разблокировать' : 'Заблокировать'}</button>
-            </div>
-          ` : ''}
+          ${currentProfile.role === 'Разработчик' && u.email !== DEV_EMAIL ? `<div class="row"><button class="danger" onclick="toggleBan('${u.id}', ${!!u.ban})">${u.ban ? 'Разблокировать' : 'Заблокировать'}</button></div>` : ''}
         </div>
       `).join('');
     }
@@ -537,12 +406,7 @@
       loadUsers();
     }
 
-    function escapeHtml(str) {
-      return String(str || '').replace(/[&<>"']/g, s => ({
-        '&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'
-      }[s]));
-    }
-
+    function escapeHtml(str) { return String(str || '').replace(/[&<>"']/g, s => ({ '&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;' }[s])); }
     init();
   </script>
 </body>
